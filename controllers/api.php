@@ -142,55 +142,84 @@ class ApiController {
     }
 
     // --- EMISSÃO DE CREDENCIAL ---
+    // --- EMISSÃO DE CREDENCIAL ---
+    // --- EMISSÃO E PERSISTÊNCIA DE CREDENCIAL (1 para 1) ---
+    // --- EMISSÃO E PERSISTÊNCIA DE CREDENCIAL (1 para 1) ---
     public function emitirCredencial(): void {
-        $data = json_decode(file_get_contents('php://input'), true) ?? $_POST;
-        $usuarioId = (int)($data['usuario_id'] ?? $data['id'] ?? 0);
+        try {
+            $data = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+            $usuarioId = (int)($data['usuario_id'] ?? $data['id'] ?? 0);
 
-        if (!$usuarioId) {
-            jsonResponse(['success' => false, 'message' => 'Usuário não informado.'], 400);
+            if (!$usuarioId) {
+                jsonResponse(['success' => false, 'message' => 'Usuário não informado.'], 400);
+            }
+
+            $usuario = dbFetchOne("SELECT * FROM usuarios WHERE id = :id", [':id' => $usuarioId]);
+            if (!$usuario) {
+                jsonResponse(['success' => false, 'message' => 'Usuário não encontrado.'], 404);
+            }
+
+            // TRAVA: Se a credencial já existir no SQLite, impede nova emissão e retorna a atual
+            $credencialExistente = dbFetchOne("SELECT * FROM credenciais WHERE usuario_id = :uId", [':uId' => $usuarioId]);
+
+            if ($credencialExistente) {
+                jsonResponse([
+                    'success' => true,
+                    'message' => 'Prova já realizada. Credencial recuperada.',
+                    'credencial' => [
+                        'identificador' => $credencialExistente['identificador'],
+                        'tipoVeiculo' => $credencialExistente['tipo_veiculo'],
+                        'qrCodeUrl' => $credencialExistente['qr_code_url'],
+                        'emitidaEm' => $credencialExistente['emitida_em'],
+                        'validadeAte' => $credencialExistente['validade_ate'],
+                        'status' => $credencialExistente['status']
+                    ]
+                ], 200);
+                return;
+            }
+
+            // Se ainda não realizou, gera novo identificador
+            $bytes = function_exists('random_bytes') ? random_bytes(4) : openssl_random_pseudo_bytes(4);
+            $identificador = 'RS-' . strtoupper(bin2hex($bytes));
+            $emitidaEm = date('Y-m-d H:i:s');
+            $validadeAte = date('Y-m-d H:i:s', strtotime('+1 year'));
+            $tipoVeiculo = $usuario['tipo_veiculo'] ?? 'bicicleta_eletrica';
+
+            $host = $_SERVER['HTTP_HOST'] ?? 'localhost:8080';
+            $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https" : "http";
+            $qrCodePayload = $protocol . "://" . $host . "/api/verificar/" . $identificador;
+
+            dbExecute("
+                INSERT INTO credenciais (usuario_id, identificador, tipo_veiculo, qr_code_url, emitida_em, validade_ate, status)
+                VALUES (:uId, :ident, :veiculo, :qr, :emitida, :validade, 'valida')
+            ", [
+                ':uId' => $usuarioId,
+                ':ident' => $identificador,
+                ':veiculo' => $tipoVeiculo,
+                ':qr' => $qrCodePayload,
+                ':emitida' => $emitidaEm,
+                ':validade' => $validadeAte
+            ]);
+
+            jsonResponse([
+                'success' => true,
+                'message' => 'Credencial emitida com sucesso!',
+                'credencial' => [
+                    'identificador' => $identificador,
+                    'tipoVeiculo' => $tipoVeiculo,
+                    'qrCodeUrl' => $qrCodePayload,
+                    'emitidaEm' => $emitidaEm,
+                    'validadeAte' => $validadeAte,
+                    'status' => 'valida'
+                ]
+            ], 201);
+
+        } catch (\Throwable $e) {
+            jsonResponse([
+                'success' => false,
+                'message' => 'Erro interno ao salvar no banco de dados: ' . $e->getMessage()
+            ], 500);
         }
-
-        $usuario = dbFetchOne("SELECT * FROM usuarios WHERE id = :id", [':id' => $usuarioId]);
-        if (!$usuario) {
-            jsonResponse(['success' => false, 'message' => 'Usuário não encontrado.'], 404);
-        }
-
-        $identificador = 'RS-' . strtoupper(bin2hex(random_bytes(4)));
-        $emitidaEm = date('Y-m-d H:i:s');
-        $validadeAte = date('Y-m-d H:i:s', strtotime('+1 year'));
-
-        $baseUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://" . $_SERVER['HTTP_HOST'];
-        $qrCodePayload = $baseUrl . "/api/verificar/" . $identificador;
-
-        dbExecute("
-            INSERT INTO credenciais (usuario_id, identificador, tipo_veiculo, qr_code_url, emitida_em, validade_ate, status)
-            VALUES (:uId, :ident, :veiculo, :qr, :emitida, :validade, 'valida')
-            ON CONFLICT(usuario_id) DO UPDATE SET
-                identificador = excluded.identificador,
-                qr_code_url = excluded.qr_code_url,
-                emitida_em = excluded.emitida_em,
-                validade_ate = excluded.validade_ate,
-                status = 'valida'
-        ", [
-            ':uId' => $usuarioId,
-            ':ident' => $identificador,
-            ':veiculo' => $usuario['tipo_veiculo'],
-            ':qr' => $qrCodePayload,
-            ':emitida' => $emitidaEm,
-            ':validade' => $validadeAte
-        ]);
-
-        jsonResponse([
-            'success' => true,
-            'credencial' => [
-                'identificador' => $identificador,
-                'tipoVeiculo' => $usuario['tipo_veiculo'],
-                'qrCodeUrl' => $qrCodePayload,
-                'emitidaEm' => $emitidaEm,
-                'validadeAte' => $validadeAte,
-                'status' => 'valida'
-            ]
-        ], 201);
     }
 
     // --- VERIFICAÇÃO PÚBLICA ---

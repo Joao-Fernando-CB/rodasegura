@@ -40,12 +40,23 @@ function viewHTML() {
 
 function topbarHTML() {
   const logado = !!window.state.usuario;
+  const jaFezProva = !!window.state.credencial || window.state.tentativas.some(t => t.aprovado);
+  
   let itens = [];
   if (logado) {
-    itens = [['dashboard', 'Painel'], ['curso', 'Formação'], ['horas', 'Horas'], ['prova', 'Prova'], ['credencial', 'Credencial'], ['duvida', 'Tire sua dúvida'], ['legislacao', 'Legislação']];
+    itens = [
+      ['dashboard', 'Painel'],
+      ['curso', 'Formação'],
+      ['horas', 'Horas'],
+      ['prova', jaFezProva ? 'Prova (Concluída)' : 'Prova'],
+      ['credencial', 'Credencial'],
+      ['duvida', 'Tire sua dúvida'],
+      ['legislacao', 'Legislação']
+    ];
   } else {
     itens = [['legislacao', 'Legislação'], ['verificar', 'Verificar credencial']];
   }
+  
   const navBtns = itens.map(([v, label]) =>
     `<button class="navbtn ${window.state.view === v ? 'active' : ''}" data-nav="${v}">${label}</button>`
   ).join('');
@@ -321,8 +332,17 @@ function bindLogin() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        window.state.usuario = data.usuario;
-        localStorage.setItem('rs_usuario', JSON.stringify(data.usuario));
+        // Padroniza a propriedade id caso a API retorne usuario_id ou vice-versa
+        const usuarioFormatado = {
+          ...data.usuario,
+          id: data.usuario.id || data.usuario.usuario_id
+        };
+        
+        window.state.usuario = usuarioFormatado;
+        localStorage.setItem('rs_usuario', JSON.stringify(usuarioFormatado));
+        
+        // Carrega o progresso existente no SQLite
+        await apiCarregarProgresso();
         setView('dashboard');
       } else {
         err.textContent = data.message || 'Credenciais inválidas.';
@@ -345,12 +365,18 @@ function renderDashboard() {
   const segMin = horasMinDemo();
   const pctHoras = Math.min(100, Math.round((segTotal / segMin) * 100));
   const pctModulos = Math.round((concluidos / totalModulos) * 100);
+  
+  // Trava de verificação se a prova já foi realizada
+  const jaFezProva = !!window.state.credencial || window.state.tentativas.some(t => t.aprovado);
   const provaLiberada = concluidos >= totalModulos && segTotal >= segMin;
-  const aprovado = window.state.tentativas.some(t => t.aprovado);
+
+  let statusProva = '🔒 Bloqueada';
+  if (jaFezProva) statusProva = '✅ Prova Concluída';
+  else if (provaLiberada) statusProva = '🔓 Liberada';
 
   let statusCredencial = 'Não iniciada';
-  if (aprovado && window.state.credencial) statusCredencial = 'Emitida';
-  else if (aprovado) statusCredencial = 'Aguardando emissão';
+  if (window.state.credencial) statusCredencial = '🟢 Emitida';
+  else if (jaFezProva) statusCredencial = 'Aguardando emissão';
   else if (provaLiberada) statusCredencial = 'Prova liberada';
 
   return `
@@ -364,34 +390,37 @@ function renderDashboard() {
         <div class="bar"><div class="bar-fill" style="width:${pctModulos}%"></div></div>
       </div>
       <div class="card">
-        <div class="flex-between mb8"><span class="small muted">Carga horária</span><span class="mono small">${formatarSegundos(segTotal)} / ${formatarSegundos(segMin)}</span></div>
+        <div class="flex-between mb8"><span class="small muted">Carga horária</span><span class="mono small">${formatarSegundos(segTotal)} /${formatarSegundos(segMin)}</span></div>
         <div class="bar"><div class="bar-fill" style="width:${pctHoras}%"></div></div>
       </div>
     </div>
 
     <div class="grid grid-3 mt16">
       <div class="card center">
-        <div class="small muted mb8">Prova final</div>
-        <div style="font-weight:700;">${aprovado ? '✅ Aprovado' : (provaLiberada ? '🔓 Liberada' : '🔒 Bloqueada')}</div>
+        <div class="small muted mb8">Status da Prova</div>
+        <div style="font-weight:700;">${statusProva}</div>
       </div>
       <div class="card center">
         <div class="small muted mb8">Credencial</div>
         <div style="font-weight:700;">${statusCredencial}</div>
       </div>
       <div class="card center">
-        <div class="small muted mb8">Tentativas de prova</div>
-        <div style="font-weight:700;">${window.state.tentativas.length}/${window.state.config.tentativasMax}</div>
+        <div class="small muted mb8">Tentativas</div>
+        <div style="font-weight:700;">${jaFezProva ? '1/1 (Aprovado)' : `${window.state.tentativas.length}/${window.state.config.tentativasMax}`}</div>
       </div>
     </div>
 
     <div class="grid grid-2 mt24">
-      <button class="btn btn-secondary btn-block" data-nav="curso">📘 Continuar curso</button>
+      <button class="btn btn-secondary btn-block" data-nav="curso">📘 ${jaFezProva ? 'Rever módulos do curso' : 'Continuar curso'}</button>
+      <button class="btn ${jaFezProva ? 'btn-primary' : 'btn-secondary'} btn-block" data-nav="${jaFezProva ? 'credencial' : 'prova'}">
+        ${jaFezProva ? '🪪 Ver credencial emitida' : '📝 Fazer prova final'}
+      </button>
       <button class="btn btn-secondary btn-block" data-nav="duvida">🤖 Tire sua dúvida com IA</button>
-      <button class="btn btn-secondary btn-block" data-nav="credencial">🪪 Minha credencial</button>
       <button class="btn btn-secondary btn-block" data-nav="legislacao">📚 Ver legislação</button>
     </div>
   </section>`;
 }
+
 function bindDashboard() {}
 
 function renderCurso() {
@@ -684,34 +713,81 @@ function renderLegislacao() {
 }
 function bindLegislacao() {}
 
+// js/views.js
+
+// Substitua renderProva e bindProva em js/views.js por esta versão com trava:
+
 function renderProva() {
-  const aprovado = window.state.tentativas.some(t => t.aprovado);
-  if (aprovado) {
+  const totalModulos = window.MODULOS.length;
+  const concluidos = window.state.modulosConcluidos.length;
+  const segTotal = segundosTotaisValidados();
+  const segMin = horasMinDemo();
+  
+  const provaLiberada = concluidos >= totalModulos && segTotal >= segMin;
+  const jaFezProva = !!window.state.credencial || window.state.tentativas.some(t => t.aprovado);
+
+  // SE JÁ FEZ A PROVA: Exibe aviso de bloqueio e botão direto para ver a credencial
+  if (jaFezProva) {
     return `
     <section class="section wrap-narrow center">
       <div class="card">
-        <div style="font-size:38px;">🎉</div>
-        <h2 class="mt12" style="font-size:22px;">Você foi aprovado!</h2>
-        <button class="btn btn-primary mt16" data-nav="credencial">Ver minha credencial</button>
+        <div style="font-size:38px;">✅</div>
+        <h2 class="mt12" style="font-size:22px;">Prova Concluída</h2>
+        <p class="muted mt8">Você já realizou esta avaliação e foi aprovado. Não é possível refazer a prova.</p>
+        <button class="btn btn-primary mt16" data-nav="credencial">Ver Minha Credencial</button>
       </div>
     </section>`;
   }
+
   return `
   <section class="section wrap-narrow">
-    <h2 style="font-size:26px;">Prova final</h2>
+    <h2 style="font-size:26px;">Prova Final de Avaliação</h2>
+    <p class="muted mt8 mb24">Avaliação de conhecimentos sobre legislação, sinalização e direção defensiva para veículos elétricos leves.</p>
+    
     <div class="card mt16">
-      <button class="btn btn-primary mt16" id="btn-iniciar-prova">Iniciar prova</button>
+      ${!provaLiberada ? `
+        <div class="badge badge-warn mb12">Modo de Avaliação / Demonstração</div>
+        <p class="small muted mb16">Para a emissão oficial, é necessário concluir os ${totalModulos} módulos e a carga horária mínima.</p>
+      ` : ''}
+      
+      <div class="field">
+        <p style="font-weight:600;" class="mb12">Questão 1: Qual a velocidade máxima permitida para uma bicicleta elétrica equiparada circular em vias públicas?</p>
+        <label><input type="radio" name="p1" value="a"> a) 50 km/h</label><br>
+        <label><input type="radio" name="p1" value="b" checked> b) 32 km/h</label><br>
+        <label><input type="radio" name="p1" value="c"> c) Sem limite de velocidade</label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="error-text mb12" id="err-prova" style="display:none;"></div>
+      <button class="btn btn-primary btn-block mt16" id="btn-iniciar-prova">Concluir Prova e Emitir Credencial</button>
     </div>
   </section>`;
 }
 
 function bindProva() {
   const btn = document.getElementById('btn-iniciar-prova');
-  if (btn) btn.addEventListener('click', async () => {
-    window.state.tentativas.push({ aprovado: true });
-    await apiEmitirCredencial();
-    render();
-  });
+  if (btn) {
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      btn.textContent = 'Processando e registrando credencial no banco...';
+      
+      const credencialGerada = await apiEmitirCredencial();
+      
+      if (credencialGerada) {
+        window.state.tentativas.push({ aprovado: true, data: new Date() });
+        setView('credencial');
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Concluir Prova e Emitir Credencial';
+        const err = document.getElementById('err-prova');
+        if (err) {
+          err.textContent = 'Não foi possível registrar a prova. Tente novamente.';
+          err.style.display = 'block';
+        }
+      }
+    });
+  }
 }
 
 function renderCredencial() {
