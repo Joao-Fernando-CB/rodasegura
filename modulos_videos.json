@@ -1,0 +1,347 @@
+[
+  {
+    "ordem": 1,
+    "titulo": "Plataforma Roda Segura - Módulo 01",
+    "playlist_id": "PLPrvlQe2CFa0",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLPrvlQe2CFa0\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 01 Transito Compartilhado e Duas Rodas\", \"youtube_id\": \"gh9P7smXEmM\", \"embed_url\": \"https://www.youtube.com/embed/gh9P7smXEmM\", \"watch_url\": \"https://www.youtube.com/watch?v=gh9P7smXEmM\"}, {\"ordem\": 2, \"titulo\": \"Aula 00 Boas Vindas e Limites Legais\", \"youtube_id\": \"O9HyO0GgZJw\", \"embed_url\": \"https://www.youtube.com/embed/O9HyO0GgZJw\", \"watch_url\": \"https://www.youtube.com/watch?v=O9HyO0GgZJw\"}, {\"ordem\": 3, \"titulo\": \"Aula 02 Fatores de Risco e Energia Cinetica pptx\", \"youtube_id\": \"6vP5F3UZAbE\", \"embed_url\": \"https://www.youtube.com/embed/6vP5F3UZAbE\", \"watch_url\": \"https://www.youtube.com/watch?v=6vP5F3UZAbE\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLPrvlQe2CFa0",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 01 Transito Compartilhado e Duas Rodas",
+          "youtube_id": "gh9P7smXEmM",
+          "embed_url": "https://www.youtube.com/embed/gh9P7smXEmM",
+          "watch_url": "https://www.youtube.com/watch?v=gh9P7smXEmM"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 00 Boas Vindas e Limites Legais",
+          "youtube_id": "O9HyO0GgZJw",
+          "embed_url": "https://www.youtube.com/embed/O9HyO0GgZJw",
+          "watch_url": "https://www.youtube.com/watch?v=O9HyO0GgZJw"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Aula 02 Fatores de Risco e Energia Cinetica pptx",
+          "youtube_id": "6vP5F3UZAbE",
+          "embed_url": "https://www.youtube.com/embed/6vP5F3UZAbE",
+          "watch_url": "https://www.youtube.com/watch?v=6vP5F3UZAbE"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 2,
+    "titulo": "Plataforma Roda Segura - Módulo 02",
+    "playlist_id": "PLVerkO30uhww",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLVerkO30uhww\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 04 Equipamentos e Locais de Circulacao pptx\", \"youtube_id\": \"iAknCSy8UVI\", \"embed_url\": \"https://www.youtube.com/embed/iAknCSy8UVI\", \"watch_url\": \"https://www.youtube.com/watch?v=iAknCSy8UVI\"}, {\"ordem\": 2, \"titulo\": \"Aula 03 Classificacao Legal Res 996 2023 pptx\", \"youtube_id\": \"f8d5QUFWYOc\", \"embed_url\": \"https://www.youtube.com/embed/f8d5QUFWYOc\", \"watch_url\": \"https://www.youtube.com/watch?v=f8d5QUFWYOc\"}, {\"ordem\": 3, \"titulo\": \"Aula 05 Registro Habilitacao e Infracoes pptx\", \"youtube_id\": \"u1b7q8Z5V4Q\", \"embed_url\": \"https://www.youtube.com/embed/u1b7q8Z5V4Q\", \"watch_url\": \"https://www.youtube.com/watch?v=u1b7q8Z5V4Q\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLVerkO30uhww",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 04 Equipamentos e Locais de Circulacao pptx",
+          "youtube_id": "iAknCSy8UVI",
+          "embed_url": "https://www.youtube.com/embed/iAknCSy8UVI",
+          "watch_url": "https://www.youtube.com/watch?v=iAknCSy8UVI"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 03 Classificacao Legal Res 996 2023 pptx",
+          "youtube_id": "f8d5QUFWYOc",
+          "embed_url": "https://www.youtube.com/embed/f8d5QUFWYOc",
+          "watch_url": "https://www.youtube.com/watch?v=f8d5QUFWYOc"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Aula 05 Registro Habilitacao e Infracoes pptx",
+          "youtube_id": "u1b7q8Z5V4Q",
+          "embed_url": "https://www.youtube.com/embed/u1b7q8Z5V4Q",
+          "watch_url": "https://www.youtube.com/watch?v=u1b7q8Z5V4Q"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 3,
+    "titulo": "Plataforma Roda Segura - Módulo 03",
+    "playlist_id": "PLTuVJCaWewPQ",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLTuVJCaWewPQ\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 07 Semaforos Apitos Rotatorias e Obras pptx\", \"youtube_id\": \"j8nT6mRBUQc\", \"embed_url\": \"https://www.youtube.com/embed/j8nT6mRBUQc\", \"watch_url\": \"https://www.youtube.com/watch?v=j8nT6mRBUQc\"}, {\"ordem\": 2, \"titulo\": \"Aula 06 Hierarquia Placas e Pintura no Piso pptx\", \"youtube_id\": \"awA6w4fhG_E\", \"embed_url\": \"https://www.youtube.com/embed/awA6w4fhG_E\", \"watch_url\": \"https://www.youtube.com/watch?v=awA6w4fhG_E\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLTuVJCaWewPQ",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 07 Semaforos Apitos Rotatorias e Obras pptx",
+          "youtube_id": "j8nT6mRBUQc",
+          "embed_url": "https://www.youtube.com/embed/j8nT6mRBUQc",
+          "watch_url": "https://www.youtube.com/watch?v=j8nT6mRBUQc"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 06 Hierarquia Placas e Pintura no Piso pptx",
+          "youtube_id": "awA6w4fhG_E",
+          "embed_url": "https://www.youtube.com/embed/awA6w4fhG_E",
+          "watch_url": "https://www.youtube.com/watch?v=awA6w4fhG_E"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 4,
+    "titulo": "Plataforma Roda Segura - Módulo 04",
+    "playlist_id": "PLNfyBE_m0TQQ",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLNfyBE_m0TQQ\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 09 Vestuario Calcadose Visibilidade pptx\", \"youtube_id\": \"MKBJAgCf5s4\", \"embed_url\": \"https://www.youtube.com/embed/MKBJAgCf5s4\", \"watch_url\": \"https://www.youtube.com/watch?v=MKBJAgCf5s4\"}, {\"ordem\": 2, \"titulo\": \"Aula 08 Capacete Escolha Ajuste e Troca pptx\", \"youtube_id\": \"DsWnRoQTw_c\", \"embed_url\": \"https://www.youtube.com/embed/DsWnRoQTw_c\", \"watch_url\": \"https://www.youtube.com/watch?v=DsWnRoQTw_c\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLNfyBE_m0TQQ",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 09 Vestuario Calcadose Visibilidade pptx",
+          "youtube_id": "MKBJAgCf5s4",
+          "embed_url": "https://www.youtube.com/embed/MKBJAgCf5s4",
+          "watch_url": "https://www.youtube.com/watch?v=MKBJAgCf5s4"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 08 Capacete Escolha Ajuste e Troca pptx",
+          "youtube_id": "DsWnRoQTw_c",
+          "embed_url": "https://www.youtube.com/embed/DsWnRoQTw_c",
+          "watch_url": "https://www.youtube.com/watch?v=DsWnRoQTw_c"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 5,
+    "titulo": "Plataforma Roda Segura - Módulo 05",
+    "playlist_id": "PLQxxaffURIGU",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLQxxaffURIGU\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 10 Elementos Defensivos e Distancia de Parada pptx\", \"youtube_id\": \"ILAc1Gl0yrc\", \"embed_url\": \"https://www.youtube.com/embed/ILAc1Gl0yrc\", \"watch_url\": \"https://www.youtube.com/watch?v=ILAc1Gl0yrc\"}, {\"ordem\": 2, \"titulo\": \"Aula 11 Pontos Cegos Curvas e Frenagem pptx\", \"youtube_id\": \"8bXv8o517rk\", \"embed_url\": \"https://www.youtube.com/embed/8bXv8o517rk\", \"watch_url\": \"https://www.youtube.com/watch?v=8bXv8o517rk\"}, {\"ordem\": 3, \"titulo\": \"Aula 12 Chuva Aquaplanagem e Fatores Humanos pptx\", \"youtube_id\": \"l8JNK-vb_jk\", \"embed_url\": \"https://www.youtube.com/embed/l8JNK-vb_jk\", \"watch_url\": \"https://www.youtube.com/watch?v=l8JNK-vb_jk\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLQxxaffURIGU",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 10 Elementos Defensivos e Distancia de Parada pptx",
+          "youtube_id": "ILAc1Gl0yrc",
+          "embed_url": "https://www.youtube.com/embed/ILAc1Gl0yrc",
+          "watch_url": "https://www.youtube.com/watch?v=ILAc1Gl0yrc"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 11 Pontos Cegos Curvas e Frenagem pptx",
+          "youtube_id": "8bXv8o517rk",
+          "embed_url": "https://www.youtube.com/embed/8bXv8o517rk",
+          "watch_url": "https://www.youtube.com/watch?v=8bXv8o517rk"
+        },
+        {
+          "ordem": 3,
+          "titulo": "Aula 12 Chuva Aquaplanagem e Fatores Humanos pptx",
+          "youtube_id": "l8JNK-vb_jk",
+          "embed_url": "https://www.youtube.com/embed/l8JNK-vb_jk",
+          "watch_url": "https://www.youtube.com/watch?v=l8JNK-vb_jk"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 6,
+    "titulo": "Plataforma Roda Segura - Módulo 06",
+    "playlist_id": "PLJ4KQNJxh8Zg",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLJ4KQNJxh8Zg\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 14 Torque Instantaneo Modos e Estabilidade pptx\", \"youtube_id\": \"iDhSPHVgVYk\", \"embed_url\": \"https://www.youtube.com/embed/iDhSPHVgVYk\", \"watch_url\": \"https://www.youtube.com/watch?v=iDhSPHVgVYk\"}, {\"ordem\": 2, \"titulo\": \"Aula 13 Arquitetura BMS e Grandezas Eletricas pptx\", \"youtube_id\": \"_-b6L46y8tU\", \"embed_url\": \"https://www.youtube.com/embed/_-b6L46y8tU\", \"watch_url\": \"https://www.youtube.com/watch?v=_-b6L46y8tU\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLJ4KQNJxh8Zg",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 14 Torque Instantaneo Modos e Estabilidade pptx",
+          "youtube_id": "iDhSPHVgVYk",
+          "embed_url": "https://www.youtube.com/embed/iDhSPHVgVYk",
+          "watch_url": "https://www.youtube.com/watch?v=iDhSPHVgVYk"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 13 Arquitetura BMS e Grandezas Eletricas pptx",
+          "youtube_id": "_-b6L46y8tU",
+          "embed_url": "https://www.youtube.com/embed/_-b6L46y8tU",
+          "watch_url": "https://www.youtube.com/watch?v=_-b6L46y8tU"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 7,
+    "titulo": "Plataforma Roda Segura - Módulo 07",
+    "playlist_id": "PLHfyYGb8byQM",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLHfyYGb8byQM\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 15 Fisica da Frenagem e Uso Combinado pptx\", \"youtube_id\": \"HFEt5A6dvsQ\", \"embed_url\": \"https://www.youtube.com/embed/HFEt5A6dvsQ\", \"watch_url\": \"https://www.youtube.com/watch?v=HFEt5A6dvsQ\"}, {\"ordem\": 2, \"titulo\": \"Aula 16 Frenagem Regenerativa e Falhas pptx\", \"youtube_id\": \"jNBC7aVbJWk\", \"embed_url\": \"https://www.youtube.com/embed/jNBC7aVbJWk\", \"watch_url\": \"https://www.youtube.com/watch?v=jNBC7aVbJWk\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLHfyYGb8byQM",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 15 Fisica da Frenagem e Uso Combinado pptx",
+          "youtube_id": "HFEt5A6dvsQ",
+          "embed_url": "https://www.youtube.com/embed/HFEt5A6dvsQ",
+          "watch_url": "https://www.youtube.com/watch?v=HFEt5A6dvsQ"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 16 Frenagem Regenerativa e Falhas pptx",
+          "youtube_id": "jNBC7aVbJWk",
+          "embed_url": "https://www.youtube.com/embed/jNBC7aVbJWk",
+          "watch_url": "https://www.youtube.com/watch?v=jNBC7aVbJWk"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 8,
+    "titulo": "Plataforma Roda Segura - Módulo 08",
+    "playlist_id": "PLOUtEl2FOP0k",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLOUtEl2FOP0k\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 18 Recarga Segura e Prevencao de Incendios pptx\", \"youtube_id\": \"_fhQSLGqaaU\", \"embed_url\": \"https://www.youtube.com/embed/_fhQSLGqaaU\", \"watch_url\": \"https://www.youtube.com/watch?v=_fhQSLGqaaU\"}, {\"ordem\": 2, \"titulo\": \"Aula 17 Baterias de Litio e Calculo de Autonomia pptx\", \"youtube_id\": \"hR8FD6FXOSs\", \"embed_url\": \"https://www.youtube.com/embed/hR8FD6FXOSs\", \"watch_url\": \"https://www.youtube.com/watch?v=hR8FD6FXOSs\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLOUtEl2FOP0k",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 18 Recarga Segura e Prevencao de Incendios pptx",
+          "youtube_id": "_fhQSLGqaaU",
+          "embed_url": "https://www.youtube.com/embed/_fhQSLGqaaU",
+          "watch_url": "https://www.youtube.com/watch?v=_fhQSLGqaaU"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 17 Baterias de Litio e Calculo de Autonomia pptx",
+          "youtube_id": "hR8FD6FXOSs",
+          "embed_url": "https://www.youtube.com/embed/hR8FD6FXOSs",
+          "watch_url": "https://www.youtube.com/watch?v=hR8FD6FXOSs"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 9,
+    "titulo": "Plataforma Roda Segura - Módulo 09",
+    "playlist_id": "PLLb9HkD1Xhqk",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLLb9HkD1Xhqk\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 19 Inspecao Pre Uso Pneus e Manutencao pptx\", \"youtube_id\": \"repwXlWLkh4\", \"embed_url\": \"https://www.youtube.com/embed/repwXlWLkh4\", \"watch_url\": \"https://www.youtube.com/watch?v=repwXlWLkh4\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLLb9HkD1Xhqk",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 19 Inspecao Pre Uso Pneus e Manutencao pptx",
+          "youtube_id": "repwXlWLkh4",
+          "embed_url": "https://www.youtube.com/embed/repwXlWLkh4",
+          "watch_url": "https://www.youtube.com/watch?v=repwXlWLkh4"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 10,
+    "titulo": "Plataforma Roda Segura - Módulo 10",
+    "playlist_id": "PLEK-9Q4lpt7I",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLEK-9Q4lpt7I\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 21 Carga Pedestres e Estacionamento pptx\", \"youtube_id\": \"ySTH1km88UQ\", \"embed_url\": \"https://www.youtube.com/embed/ySTH1km88UQ\", \"watch_url\": \"https://www.youtube.com/watch?v=ySTH1km88UQ\"}, {\"ordem\": 2, \"titulo\": \"Aula 20 Convivencia Urbana Portas e Trilhos pptx\", \"youtube_id\": \"yO3ww1OSlbo\", \"embed_url\": \"https://www.youtube.com/embed/yO3ww1OSlbo\", \"watch_url\": \"https://www.youtube.com/watch?v=yO3ww1OSlbo\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLEK-9Q4lpt7I",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 21 Carga Pedestres e Estacionamento pptx",
+          "youtube_id": "ySTH1km88UQ",
+          "embed_url": "https://www.youtube.com/embed/ySTH1km88UQ",
+          "watch_url": "https://www.youtube.com/watch?v=ySTH1km88UQ"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 20 Convivencia Urbana Portas e Trilhos pptx",
+          "youtube_id": "yO3ww1OSlbo",
+          "embed_url": "https://www.youtube.com/embed/yO3ww1OSlbo",
+          "watch_url": "https://www.youtube.com/watch?v=yO3ww1OSlbo"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 11,
+    "titulo": "Plataforma Roda Segura - Módulo 11",
+    "playlist_id": "PLZlH-jkVLgr0",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLZlH-jkVLgr0\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 23 Sinistros com Bateria e Pane na Via pptx\", \"youtube_id\": \"SC8yFGZ_Ar0\", \"embed_url\": \"https://www.youtube.com/embed/SC8yFGZ_Ar0\", \"watch_url\": \"https://www.youtube.com/watch?v=SC8yFGZ_Ar0\"}, {\"ordem\": 2, \"titulo\": \"Aula 22 Primeiros Socorros PAS e SAMU 192 pptx\", \"youtube_id\": \"B5e_hhSJkag\", \"embed_url\": \"https://www.youtube.com/embed/B5e_hhSJkag\", \"watch_url\": \"https://www.youtube.com/watch?v=B5e_hhSJkag\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLZlH-jkVLgr0",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 23 Sinistros com Bateria e Pane na Via pptx",
+          "youtube_id": "SC8yFGZ_Ar0",
+          "embed_url": "https://www.youtube.com/embed/SC8yFGZ_Ar0",
+          "watch_url": "https://www.youtube.com/watch?v=SC8yFGZ_Ar0"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 22 Primeiros Socorros PAS e SAMU 192 pptx",
+          "youtube_id": "B5e_hhSJkag",
+          "embed_url": "https://www.youtube.com/embed/B5e_hhSJkag",
+          "watch_url": "https://www.youtube.com/watch?v=B5e_hhSJkag"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 12,
+    "titulo": "Plataforma Roda Segura - Módulo 12",
+    "playlist_id": "PLU72knY_-DYI",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLU72knY_-DYI\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 24 Responsabilidade Legal e Compartilhados pptx\", \"youtube_id\": \"PpojeVyVDBk\", \"embed_url\": \"https://www.youtube.com/embed/PpojeVyVDBk\", \"watch_url\": \"https://www.youtube.com/watch?v=PpojeVyVDBk\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLU72knY_-DYI",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 24 Responsabilidade Legal e Compartilhados pptx",
+          "youtube_id": "PpojeVyVDBk",
+          "embed_url": "https://www.youtube.com/embed/PpojeVyVDBk",
+          "watch_url": "https://www.youtube.com/watch?v=PpojeVyVDBk"
+        }
+      ]
+    }
+  },
+  {
+    "ordem": 13,
+    "titulo": "Plataforma Roda Segura - Módulo 13",
+    "playlist_id": "PLZldTR_KJtWQ",
+    "conteudo_json": "{\"tipo\": \"videos_separados\", \"playlist_id\": \"PLZldTR_KJtWQ\", \"videos\": [{\"ordem\": 1, \"titulo\": \"Aula 26 Simulados Avaliacao Final e Diagnostico pptx\", \"youtube_id\": \"oA1EMIdiDHQ\", \"embed_url\": \"https://www.youtube.com/embed/oA1EMIdiDHQ\", \"watch_url\": \"https://www.youtube.com/watch?v=oA1EMIdiDHQ\"}, {\"ordem\": 2, \"titulo\": \"Aula 25 Revisao Integrada Glossario e Checklists pptx\", \"youtube_id\": \"QewXXVRJttA\", \"embed_url\": \"https://www.youtube.com/embed/QewXXVRJttA\", \"watch_url\": \"https://www.youtube.com/watch?v=QewXXVRJttA\"}]}",
+    "conteudo": {
+      "tipo": "videos_separados",
+      "playlist_id": "PLZldTR_KJtWQ",
+      "videos": [
+        {
+          "ordem": 1,
+          "titulo": "Aula 26 Simulados Avaliacao Final e Diagnostico pptx",
+          "youtube_id": "oA1EMIdiDHQ",
+          "embed_url": "https://www.youtube.com/embed/oA1EMIdiDHQ",
+          "watch_url": "https://www.youtube.com/watch?v=oA1EMIdiDHQ"
+        },
+        {
+          "ordem": 2,
+          "titulo": "Aula 25 Revisao Integrada Glossario e Checklists pptx",
+          "youtube_id": "QewXXVRJttA",
+          "embed_url": "https://www.youtube.com/embed/QewXXVRJttA",
+          "watch_url": "https://www.youtube.com/watch?v=QewXXVRJttA"
+        }
+      ]
+    }
+  }
+]

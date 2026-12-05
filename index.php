@@ -16,16 +16,23 @@
     $requestMethod = $_SERVER['REQUEST_METHOD'];
 
     $controller = new ApiController();
-    
+
     match (true) {
         $requestUri === '/api/modulos' && $requestMethod === 'GET' => $controller->getModulos(),
         $requestUri === '/api/cadastro' && $requestMethod === 'POST' => $controller->cadastrar(),
         $requestUri === '/api/login' && $requestMethod === 'POST' => $controller->login(),
         $requestUri === '/api/progresso' && $requestMethod === 'POST' => $controller->salvarProgresso(),
-        str_starts_with($requestUri, '/api/progresso/') && $requestMethod === 'GET' => 
+        str_starts_with($requestUri, '/api/progresso/') && $requestMethod === 'GET' =>
             $controller->getProgressoAluno((int)basename($requestUri)),
-        $requestUri === '/api/credencial/emitir' && $requestMethod === 'POST' => $controller->emitirCredencial(),
-        str_starts_with($requestUri, '/api/verificar/') && $requestMethod === 'GET' => 
+        $requestUri === '/api/prova/status' && $requestMethod === 'GET' =>
+            $controller->getStatusProva(),
+        $requestUri === '/api/prova/tentativa' && $requestMethod === 'POST' =>
+            $controller->registrarTentativaProva(),
+        str_starts_with($requestUri, '/api/credencial/') && $requestMethod === 'GET' =>
+            $controller->getCredencialAluno((int)basename($requestUri)),
+        $requestUri === '/api/credencial/emitir' && $requestMethod === 'POST' =>
+            $controller->emitirCredencial(),
+        str_starts_with($requestUri, '/api/verificar/') && $requestMethod === 'GET' =>
             $controller->verificarCredencial(basename($requestUri)),
         default => $controller->handleNotFound(),
     };
